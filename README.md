@@ -28,7 +28,7 @@ skirtas įmonės finansinių rezultatų apžvalgai.
 
 ![Finansų apžvalga](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PBI_Executive_Overview.png?raw=true)
 
-[Plačiau apie ataskaitos funkcionalumą]()
+[Plačiau apie ataskaitos funkcionalumą](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/README.md#finansin%C4%97s-analitikos-ataskaita)
 
 - ## Sprendimo architektūra
 
