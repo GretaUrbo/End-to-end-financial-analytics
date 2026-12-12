@@ -26,9 +26,10 @@ interaktyvi finansinės analitikos ataskaita.
 Žemiau pateikiamas pagrindinis ataskaitos puslapis,
 skirtas įmonės finansinių rezultatų apžvalgai.
 
-![Finansų apžvalga]()
+![Finansų apžvalga](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PBI_Executive_Overview.png?raw=true)
 
-[Plačiau apie ataskaitos funkcionalumą](#finansinės-analitikos-ataskaita)
+[Plačiau apie ataskaitos funkcionalumą]()
+
 - ## Sprendimo architektūra
 
 Sprendimas realizuotas naudojant „Microsoft Fabric“, taikant trijų sluoksnių (Medallion) duomenų architektūrą.
