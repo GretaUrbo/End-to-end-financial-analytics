@@ -211,3 +211,40 @@ Puslapis skirtas sąnaudų kontrolei ir išsamiai biudžeto nuokrypių analizei,
   
 ### Kainodaros simuliatorius
 ![Kainodaros simuliatorius](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Kainodaros%20simuliatorius.png)
+
+Puslapis skirtas finansinių scenarijų modeliavimui (What-if) ir kainodaros sprendimų priėmimo palaikymui.
+
+Simuliatorius leidžia pereiti nuo istorinių finansinių rezultatų analizės prie galimų verslo aplinkos pokyčių poveikio vertinimo bei modeliuoti kainodaros sprendimus, atsižvelgiant į įmonės finansinius tikslus.
+
+**Pagrindiniai funkcionalumai:**
+
+- **Interaktyvus finansinių scenarijų modeliavimas.**
+  Naudojant interaktyvius parametrus, vartotojas gali modeliuoti žaliavų kainų, darbo užmokesčio, elektros kainų bei produkcijos pardavimo kainų pokyčius.
+
+- **Finansinių rodiklių jautrumo analizė.**
+  Atsižvelgiant į pasirinktą scenarijų, dinamiškai perskaičiuojamos pajamos, pardavimo savikaina, veiklos sąnaudos, veiklos pelnas ir veiklos pelningumas.
+
+  Sumodeliuoti finansiniai rezultatai palyginami su pasirinkto laikotarpio faktiniais rezultatais, įvertinant scenarijaus poveikį pagrindiniams finansiniams rodikliams.
+
+- **Kainodaros sprendimų modeliavimas.**
+  Atsižvelgiant į pasirinktą sąnaudų pokyčių scenarijų, apskaičiuojamas reikalingas produkcijos pardavimo kainų pokytis, siekiant:
+
+  - Išlaikyti faktinį veiklos pelno dydį.
+  - Išlaikyti faktinį veiklos pelningumo lygį.
+  - Užtikrinti minimalų toleruotiną veiklos pelningumą.
+
+  Minimalų toleruotiną pelningumo lygį vartotojas gali nustatyti interaktyviai.
+
+- **Automatinis rekomendacinio pobūdžio įžvalgų
+  generavimas.**
+  Naudojant DAX realizuotą verslo taisyklių logiką, dinamiškai generuojamos tekstinės įžvalgos, apibendrinančios pasirinkto scenarijaus poveikį finansiniams rezultatams ir pateikiančios rekomendacijas dėl produkcijos kainų koregavimo, atsižvelgiant į pasirinktus finansinius tikslus.
+
+**Pagrindinės modeliavimo prielaidos:**
+
+- Modeliavimo pagrindas – pasirinkto laikotarpio faktiniai finansiniai rezultatai.
+- Pardavimo apimtys ir parduodamos produkcijos struktūra laikomos nekintančiomis (nebent simuliatoriuje pasirenkama kitaip).
+- Sąnaudų kategorijos, kurių pokyčiai nemodeliuojami, laikomos nekintančiomis.
+
+Simuliatorius suteikia galimybę įvertinti alternatyvius finansinius scenarijus ir priimti labiau pagrįstus kainodaros sprendimus.
+
+[Įžvalgų generavimo DAX](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/DAX/Dynamic%20insights_scenarij%C5%B3%20simuliatorius.txt)
