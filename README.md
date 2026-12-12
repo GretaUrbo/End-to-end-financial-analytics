@@ -18,7 +18,17 @@ Projekte sprendžiami šie pagrindiniai verslo ir duomenų valdymo iššūkiai:
 - Automatizuotas ETL procesas, apimantis duomenų įkėlimą, transformavimą ir validavimą.
 - Pakartotinai panaudojamas semantinis modelis, pritaikytas įmonės verslo procesams ir sudarantis pagrindą tolesnei analitikos plėtrai.
 - Interaktyvi finansinės analitikos ataskaita, leidžianti stebėti įmonės finansinius rezultatus, analizuoti biudžeto nuokrypius, prognozuoti pajamas bei modeliuoti sąnaudų ir kainodaros pokyčių poveikį finansiniams rezultatams.
+- 
+## Sprendimo rezultatas
 
+Vienas iš pagrindinių sukurto sprendimo rezultatų –
+interaktyvi finansinės analitikos ataskaita.
+Žemiau pateikiamas pagrindinis ataskaitos puslapis,
+skirtas įmonės finansinių rezultatų apžvalgai.
+
+![Finansų apžvalga]()
+
+[Plačiau apie ataskaitos funkcionalumą](#finansinės-analitikos-ataskaita)
 - ## Sprendimo architektūra
 
 Sprendimas realizuotas naudojant „Microsoft Fabric“, taikant trijų sluoksnių (Medallion) duomenų architektūrą.
