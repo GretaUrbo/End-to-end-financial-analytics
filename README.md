@@ -119,4 +119,15 @@ Semantinis modelis sukurtas kaip savarankiškas, pakartotinai panaudojamas anali
 
 ------ PAVEIKSLIUKAS ------
 
+## Finansinės analitikos ataskaita
 
+----- PAVEIKSLIUKAS --------
+
+### Finansų apžvalga
+----- PAVEIKSLIUKAS --------
+### Pelno (nuostolių) ataskaitos analizė
+----- PAVEIKSLIUKAS --------
+### Sąnaudų analizė
+----- PAVEIKSLIUKAS --------
+### Kainodaros simuliatorius
+----- PAVEIKSLIUKAS --------
