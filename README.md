@@ -186,5 +186,28 @@ jų dinamiką.
 
 ### Sąnaudų analizė
 ![Sąnaudos](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Sanaudos.png)
+
+Puslapis skirtas sąnaudų kontrolei ir išsamiai biudžeto nuokrypių analizei, leidžiančiai identifikuoti, kuriose sąnaudų kategorijose, padaliniuose ir laikotarpiuose susidaro nuokrypiai bei kokią įtaką jie daro įmonės finansiniams rezultatams.
+
+**Pagrindiniai funkcionalumai:**
+
+- **Sąnaudų biudžeto vykdymo analizė.**
+  Interaktyvi matrica, leidžianti vertinti faktinių sąnaudų atitiktį biudžetui pagal padalinius ir skirtingus sąnaudų hierarchijos detalumo lygmenis. Sąlyginis formatavimas padeda operatyviai identifikuoti biudžeto viršijimus ir sutaupymus.
+
+- **Detali finansinių operacijų analizė.**
+  Didžiausių sąnaudų operacijų lentelė, leidžianti analizuoti konkrečias finansines operacijas, jų sumas, priskyrimą padaliniams bei jų dalį atitinkamos DK sąskaitos mėnesiniame biudžete.
+
+  Vizualizacijų tarpusavio sąveika suteikia galimybę vartotojui, pasirinkus dominančią sąnaudų kategoriją ar padalinį matricoje, pereiti prie konkrečių su pasirinkimu susijusių finansinių operacijų analizės.
+
+- **Sąnaudų nuokrypių dinamikos analizė.**
+  Absoliučių sąnaudų nuokrypių nuo biudžeto analizė mėnesių pjūviu, leidžianti identifikuoti laikotarpius, kuriais susidaro biudžeto viršijimai ar sutaupymai, bei stebėti jų kitimo tendencijas.
+
+- **Veiklos pelno nuokrypio veiksnių analizė.**
+  Naudojant Waterfall Chart, detalizuojamas skirtumas tarp biudžetinio ir faktinio veiklos pelno, išskiriant pajamų, pardavimo savikainos ir veiklos sąnaudų nuokrypių įtaką galutiniam rezultatui.
+
+- **Sąnaudų struktūros analizė.**
+  Sąnaudų pasiskirstymo pagal padalinius ir pelno (nuostolių) ataskaitos struktūrą analizė, leidžianti identifikuoti didžiausią sąnaudų dalį sudarančias sritis.
+
+  
 ### Kainodaros simuliatorius
 ![Kainodaros simuliatorius](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Kainodaros%20simuliatorius.png)
