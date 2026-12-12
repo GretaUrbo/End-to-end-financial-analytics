@@ -160,6 +160,30 @@ Sąnaudų kategorijų, pasižyminčių didžiausiais nepalankiais nuokrypiais nu
   
 ### Pelno (nuostolių) ataskaitos analizė
 ![PNA](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PNA%20analize.png)
+
+Puslapis skirtas išsamiai įmonės finansinių rezultatų
+analizei, leidžiančiai vertinti pelno (nuostolių)
+ataskaitos rodiklius skirtingais detalumo lygmenimis,
+identifikuoti finansinius nuokrypius ir analizuoti
+jų dinamiką.
+
+**Pagrindiniai funkcionalumai:**
+
+- **Hierarchinė pelno (nuostolių) ataskaita.**
+  Interaktyvi matrica, leidžianti analizuoti finansinius rezultatus skirtingais detalumo lygmenimis – nuo apibendrintų PNA rodiklių iki atskirų didžiosios knygos sąskaitų.
+
+- **Lyginamoji finansinių rezultatų analizė.**
+  Faktinių rezultatų palyginimas su biudžetu ir atitinkamo praėjusių metų laikotarpio rezultatais, pateikiant absoliučius ir procentinius nuokrypius.
+
+  Taikomas sąlyginis formatavimas (angl. Conditional Formatting), leidžiantis vizualiai atskirti palankius ir nepalankius finansinių rodiklių pokyčius bei operatyviai identifikuoti problemines sritis.
+
+- **Finansinių rodiklių dinamikos analizė.**
+  Pasirinkto PNA rodiklio kitimo analizė mėnesių pjūviu, suteikiant galimybę tarpusavyje palyginti faktinius, biudžetinius ir praėjusių metų rezultatus.
+
+- **Kaupiamųjų finansinių rezultatų (YTD) analizė.**
+  Pasirinkto finansinio rodiklio kaupiamųjų reikšmių nuo metų pradžios analizė, leidžianti stebėti
+  finansinių rezultatų formavimąsi metų eigoje ir vertinti jų atitiktį planuotiems rezultatams bei ankstesnių metų tendencijoms.
+
 ### Sąnaudų analizė
 ![Sąnaudos](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Sanaudos.png)
 ### Kainodaros simuliatorius
