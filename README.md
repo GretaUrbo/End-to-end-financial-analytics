@@ -37,3 +37,15 @@ Sprendimas realizuotas naudojant „Microsoft Fabric“, taikant trijų sluoksni
 nuo pirminių duomenų šaltinių iki finansinės analitikos ataskaitos.
 
 ![Sprendimo architektūra](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Diagrama_.jpg?raw=true)
+
+## Naudotos technologijos
+- Microsoft Fabric
+- Fabric Lakehouse
+- Fabric Warehouse
+- SQL
+- Fabric Data Pipeline
+- Fabric Semantic Model
+- Power BI
+- DAX
+
+
