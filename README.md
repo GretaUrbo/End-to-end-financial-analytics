@@ -98,3 +98,25 @@ Validavimo metu nustatytos klaidos registruojamos atskiroje Silver schemos klaid
 
 Gold sluoksnis skirtas duomenų paruošimui verslo analitikai. Naudojant SQL saugomas procedūras, Silver sluoksnio duomenys transformuojami į faktų ir dimensijų lenteles, atsižvelgiant į įmonės verslo procesus ir finansinės analitikos poreikius.
 Suformuota duomenų struktūra sudaro pagrindą žvaigždinės schemos (angl. Star Schema) semantiniam modeliui, naudojamam finansinių rodiklių skaičiavimui ir  duomenų analizei.
+
+## Procesų orkestravimas ir automatizavimas
+
+Duomenų apdorojimo procesų orkestravimui ir automatizavimui naudojamas „Microsoft Fabric Data Pipeline“.
+Pipeline apjungia atskiras SQL saugomas procedūras į vientisą duomenų apdorojimo procesą, užtikrinant jų vykdymą nustatyta seka ir atsižvelgiant į duomenų apdorojimo etapų tarpusavio priklausomybes.
+
+Žemiau pateikiama duomenų apdorojimo orkerstravimo schema
+----- PAVEIKSLIUKASSSS ------
+
+
+## Semantinis modelis
+
+Semantinis modelis sukurtas Gold (analitinio) sluoksnio duomenų pagrindu, taikant žvaigždinės schemos (angl. Star Schema) duomenų modeliavimo principus.
+Modelį sudaro faktų ir dimensijų lentelės, susietos atsižvelgiant į įmonės verslo procesus bei finansinės analitikos poreikius.
+
+Semantiniame modelyje naudojant DAX sukurtos pagrindinių finansinių rodiklių skaičiavimo formulės.
+
+Semantinis modelis sukurtas kaip savarankiškas, pakartotinai panaudojamas analitinis komponentas, neapsiribojantis vienos ataskaitos poreikiais. Centralizuota verslo rodiklių skaičiavimo logika užtikrina nuoseklų jų interpretavimą bei galimybes analitikos plėtrai be darbų dubliavimo.
+
+------ PAVEIKSLIUKAS ------
+
+
