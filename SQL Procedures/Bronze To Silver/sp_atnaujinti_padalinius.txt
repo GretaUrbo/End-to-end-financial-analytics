@@ -1,0 +1,54 @@
+CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_padalinius]
+AS
+begin
+    set nocount on
+    -- loginamos klaidos
+
+    DELETE FROM printing_silver.__dq_errors
+    where Lentele='padaliniai'
+
+    INSERT INTO printing_silver.__dq_errors(
+        Lentele,
+        KlaidosKodas,
+        Aprasymas,
+        Stulpelis,
+        KlaidingaReiksme,
+        PasikartojimuSkaicius,
+        PatikrosLaikas
+    )
+
+    SELECT 
+    'padaliniai',
+    50009,
+    'Yra padalinio kodų dublikatų',
+    'PadalinioKodas',
+    upper(trim(PadalinioKodas)),
+    count(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.padaliniai
+    GROUP BY upper(trim(PadalinioKodas))
+    HAVING count(*)>1
+
+    -- validacijos
+    if EXISTS(
+        SELECT 1
+        FROM printing_house.bronze_printing_house.padaliniai
+        GROUP BY upper(trim(PadalinioKodas))
+        HAVING count(*)>1
+    )
+    begin
+        throw 50009,
+        'Yra padalinio kodų dublikatų',
+        1
+    end;
+    -- pradedamas trynimas ir irasymas
+    begin TRANSACTION;
+    DELETE FROM printing_silver.padaliniai;
+    INSERT INTO printing_silver.padaliniai(PadalinioKodas, PadalinioPavadinimas)
+
+    SELECT 
+    UPPER(TRIM(PadalinioKodas)) as PadalinioKodas,
+    UPPER(TRIM(PadalinioPavadinimas)) as PadalinioPavadinimas
+    FROM printing_house.bronze_printing_house.padaliniai
+commit transaction;
+end;

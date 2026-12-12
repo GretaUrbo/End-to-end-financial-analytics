@@ -1,0 +1,123 @@
+----- Kainų pokytis išlaikant pelną -----
+
+
+Insights.IslaikantPelna = SWITCH(
+    TRUE(),
+    [Kainu pokytis islaikant ta pati pelna]>0,
+    UNICHAR(9432)&" Siekiant išlaikyti tą patį pelno dydį produkcijos kainą reikėtų padidinti "& FORMAT([Kainu pokytis islaikant ta pati pelna], "0.00 %")&"."&UNICHAR(10),
+    [Kainu pokytis islaikant ta pati pelna]=0,
+    UNICHAR(9432)&" Esamos produkcijos kainos yra pakankamos faktiniam veiklos pelnui išlaikyti."&UNICHAR(10),
+    [Kainu pokytis islaikant ta pati pelna]<0,
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus leidžia sumažinti produkcijos kainas iki"& FORMAT([Kainu pokytis islaikant ta pati pelna], "0.00 %")&", neprarandant faktinio veiklos pelno."&UNICHAR(10)
+
+
+----- Kainų pokytis išlaikant pelningumą -----
+
+Insights.IslaikantPelninguma = SWITCH(
+    TRUE(),
+    [Kainu pokytis islaikant pelninguma]>0,
+    UNICHAR(9432)&" Siekiant išlaikyti tą patį pelningumą produkcijos kainą reikėtų padidinti "& FORMAT([Kainu pokytis islaikant pelninguma], "0.00 %")&"."&UNICHAR(10),
+    [Kainu pokytis islaikant pelninguma]=0,
+    UNICHAR(9432)&" Esamos produkcijos kainos yra pakankamos faktiniam veiklos pelningumui išlaikyti."&UNICHAR(10),
+    [Kainu pokytis islaikant pelninguma]<0,
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus leidžia sumažinti produkcijos kainas iki"& FORMAT([Kainu pokytis islaikant pelninguma], "0.00 %")&", neprarandant faktinio veiklos pelningumo."&UNICHAR(10)
+
+----- Kainų pokytis išlaikant min. toleruotiną pelningumą -----
+
+Insights.MinToleruotinasPelningumas = SWITCH(
+    TRUE(),
+    [Kainu pokytis islaikant min toleruotina pelninguma]>0,
+    UNICHAR(9432)&" Siekiant išlaikyti minimalų toleruotiną pelningumą produkcijos kainą reikėtų padidinti "& FORMAT([Kainu pokytis islaikant min toleruotina pelninguma], "0.00 %")&"."&UNICHAR(10),
+    [Kainu pokytis islaikant min toleruotina pelninguma]=0,
+    UNICHAR(9432)&" Esamos produkcijos kainos yra pakankamos minimaliam toleruotinam veiklos pelningumui išlaikyti."&UNICHAR(10),
+    [Kainu pokytis islaikant min toleruotina pelninguma]<0,
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus leidžia sumažinti produkcijos kainas iki "& FORMAT([Kainu pokytis islaikant min toleruotina pelninguma], "0.00 %")&", išlaikant veiklos pelningumą aukščiau minimalaus toleruotino pelningumo ribos."&UNICHAR(10)
+
+----- Veiklos pelno pokytis -----
+
+
+Insights.Veiklos pelno pokytis = SWITCH(
+    TRUE(),
+    [Veiklos pelnas SIM]>[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]>[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną padidintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumą padidintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]>[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]<[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną padidintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumą sumažintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]<[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]>[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną sumažintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumą padidintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]<[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]<[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną sumažintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumą sumažintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]=[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]>[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelno nepakeistų, o pelningumą padidintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]=[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]<[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelno nepakeistų, o pelningumą sumažintų "&FORMAT(([Veiklos pelningumas, % SIM]-[Veiklos pelno marža, %])*100,"0.00")&" p.p."&UNICHAR(10),
+    [Veiklos pelnas SIM]>[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]=[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną padidintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumas nepasikeistų"&UNICHAR(10),
+    [Veiklos pelnas SIM]<[Veiklos pelnas]&&[Veiklos pelningumas, % SIM]>[Veiklos pelno marža, %],
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus veiklos pelną sumažintų "&FORMAT([Veiklos pelnas SIM]-[Veiklos pelnas], "0 000")&"Eur., o pelningumas nepasikeistų"&UNICHAR(10),
+    UNICHAR(9432)&" Pasirinktas sąnaudų scenarijus išlaikytų tokį patį veiklos pelną bei tokį patį pelningumą"&UNICHAR(10))
+
+
+
+
+-------------BAZINIŲ DAX PAVYZDŽIAI ------------------------
+
+Kainu pokytis islaikant min toleruotina pelninguma = 
+
+var toleruotinasPelningumas = [Minimalus toleruojamas pelningumas, % Value]/100
+var sanaudos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]
+var pajamos = DIVIDE(sanaudos, 1-toleruotinasPelningumas)
+
+return DIVIDE(pajamos-[Pajamos],[Pajamos])
+------------------------------------------
+
+Kainu pokytis islaikant pelninguma = 
+
+var sanaudos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]
+var pelningumas = [Veiklos pelno marža, %]
+var pajamos = sanaudos/(1-pelningumas)
+
+return DIVIDE(pajamos-[Pajamos], [Pajamos])
+-------------------------------------------
+Kainu pokytis islaikant ta pati pelna = 
+
+var reikalingosPajamos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]+[Veiklos pelnas]
+
+return DIVIDE(reikalingosPajamos-[Pajamos], [Pajamos])
+------------------------------------------
+
+
+Pajamos islaikant min toleruotina pelninguma = 
+
+var toleruotinasPelningumas = [Minimalus toleruojamas pelningumas, % Value]/100
+var sanaudos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]
+var pajamos = DIVIDE(sanaudos, 1-toleruotinasPelningumas)
+
+return pajamos
+
+------------------------------------------
+
+Pajamos islaikant pelninguma = 
+var sanaudos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]
+var pelningumas = [Veiklos pelno marža, %]
+var pajamos = sanaudos/(1-pelningumas)
+
+return DIVIDE(pajamos-[Pajamos], [Pajamos])
+
+------------------------------------------
+
+Pajamos islaikant ta pati pelna = 
+
+var reikalingosPajamos = [Veiklos sanaudos SIM]+[Pardavimo savikaina SIM]+[Veiklos pelnas]
+
+return DIVIDE(reikalingosPajamos-[Pajamos], [Pajamos])
+
+-----------------------------------------
+
+
+Pajamos SIM = 
+ [Pajamos]+[Pardavimų apimties pokytis Value]/100*[Pajamos]
+
+-----------------------------------------
+Pajamų pokytis % = DIVIDE(ABS([Pajamos SIM])-ABS([Pajamos]),ABS([Pajamos]))
+
+-----------------------------------------

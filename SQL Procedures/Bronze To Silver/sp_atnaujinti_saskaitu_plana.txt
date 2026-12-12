@@ -1,0 +1,83 @@
+CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_saskaitu_plana]
+as
+
+BEGIN
+set NOCOUNT ON
+
+BEGIN TRANSACTION;
+DELETE FROM printing_silver.__dq_errors
+where Lentele='saskaitu_planas'
+
+    INSERT INTO printing_silver.__dq_errors(
+        Lentele,
+        KlaidosKodas,
+        Aprasymas,
+        Stulpelis,
+        KlaidingaReiksme,
+        PasikartojimuSkaicius,
+        PatikrosLaikas
+    )
+    SELECT
+    'saskaitu_planas',
+    50001,
+    'Saskaitu plane rasti pasikartojantys DK numeriai.',
+    'SaskaitosNr',
+    trim(cast(SaskaitosNr as VARCHAR(10))),
+    count(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.saskaitu_planas
+    group by trim(cast(SaskaitosNr as VARCHAR(10)))
+    having count(*)>1
+    
+    UNION ALL
+    SELECT
+    'saskaitu_planas',
+    50002,
+    'Saskaitu plane yra tusciu DK numeriu',
+    'SaskaitosNr',
+    trim(cast(SaskaitosNr as VARCHAR(10))),
+    count(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.saskaitu_planas
+    WHERE NULLIF(TRIM(CAST(SaskaitosNr AS VARCHAR(10))), '') IS NULL
+    GROUP BY trim(cast(SaskaitosNr as VARCHAR(10)))
+    
+COMMIT TRANSACTION;
+
+  -- 1. Validacija: ar nesidubliuoja DK numeriai?
+IF EXISTS (
+SELECT 1
+from printing_silver.__dq_errors
+where Lentele='saskaitu_planas' and KlaidosKodas=50001
+)
+begin 
+    THROW 50001,
+    'Saskaitu plane rasti pasikartojantys DK numeriai.',
+    1;
+END;
+
+    -- 2. Validacija: ar nėra tuščių DK numerių?
+IF exists (
+SELECT 1
+FROM printing_silver.__dq_errors
+where Lentele='saskaitu_planas' and KlaidosKodas=50002)
+BEGIN
+    THROW 50002,
+    'Saskaitu plane yra tusciu DK numeriu',
+    1;
+END;
+
+-- jei validacijos sėkmingos, vykdomas įrašymas
+
+BEGIN TRANSACTION;
+
+DELETE FROM printing_silver.saskaitu_planas;
+INSERT INTO printing_silver.saskaitu_planas (SaskaitosNr, SaskaitosPavadinimas, SaskaitosTipas)
+SELECT 
+CAST(SaskaitosNr as VARCHAR(10)) as SaskaitosNr,
+TRIM(CAST(SaskaitosPavadinimas as VARCHAR(100))) as SaskaitosPavadinimas,
+TRIM(Cast(SaskaitosTipas as VARCHAR(20))) as SaskaitosTipas
+FROM printing_house.bronze_printing_house.saskaitu_planas;
+
+COMMIT TRANSACTION;
+End;

@@ -1,0 +1,95 @@
+CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_pna_saskaitu_priskyrima]
+as
+begin
+set NOCOUNT ON
+-- validavimo taisykles
+BEGIN TRANSACTION;
+
+DELETE FROM printing_silver.__dq_errors
+WHERE Lentele='pna_saskaitu_priskyrimas'
+
+INSERT INTO printing_silver.__dq_errors(
+        Lentele,
+        KlaidosKodas,
+        Aprasymas,
+        Stulpelis,
+        KlaidingaReiksme,
+        PasikartojimuSkaicius,
+        PatikrosLaikas
+    )
+SELECT 
+'pna_saskaitu_priskyrimas',
+50008,
+'Yra besidubliuojančių DK kodų',
+'Saskaita',
+cast(Saskaita as VARCHAR(10)),
+count(*),
+DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_house.bronze_printing_house.pna_saskaitu_priskyrimas
+group by cast(Saskaita as VARCHAR(10))
+having count(*)>1
+UNION ALL
+SELECT
+'pna_saskaitu_priskyrimas',
+50009,
+'Neegzistuojanti saskaita',
+'Saskaita',
+cast(Saskaita as VARCHAR(10)),
+count(*),
+DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_house.bronze_printing_house.pna_saskaitu_priskyrimas pna
+left join printing_silver.saskaitu_planas s on s.SaskaitosNr=cast(pna.Saskaita as VARCHAR(10))
+where s.SaskaitosNr is null
+group by cast(pna.Saskaita as VARCHAR(10))
+
+COMMIT TRANSACTION;
+
+
+if EXISTS(
+    SELECT 1
+    FROM printing_silver.__dq_errors
+    where Lentele='pna_saskaitu_priskyrimas' and KlaidosKodas=50008
+)
+begin
+    throw 50008,
+    'Yra besidubliuojančių DK kodų',
+    1
+end;
+
+if EXISTS(
+    SELECT 1
+    FROM printing_silver.__dq_errors
+    where Lentele='pna_saskaitu_priskyrimas' and KlaidosKodas=50009
+)
+begin
+    throw 50009,
+    'Neegzistuojanti saskaita',
+    1
+end;
+
+-- pradedam veiksma, pradzioje  atidarom transakcija
+
+BEGIN TRANSACTION;
+DELETE from printing_silver.pna_saskaitu_priskyrimas;
+INSERT INTO printing_silver.pna_saskaitu_priskyrimas(
+    Saskaita,
+    PNA_Kategorija,
+    Hierarchija_1,
+    Hierarchija_2,
+    Hierarchija_3,
+    EilesNr
+)
+
+
+SELECT
+cast(Saskaita as VARCHAR(10)) as Saskaita,
+upper(trim(PNA_Kategorija)) as PNA_Kategorija,
+trim(Hierarchija_1) as Hierarchija_1,
+trim(Hierarchija_2) as Hierarchija_2,
+trim(Hierarchija_3) as Hierarchija_3,
+cast(EilesNr as DECIMAL(18)) as EilesNr
+FROM printing_house.bronze_printing_house.pna_saskaitu_priskyrimas
+
+commit TRANSACTION;
+end;
+

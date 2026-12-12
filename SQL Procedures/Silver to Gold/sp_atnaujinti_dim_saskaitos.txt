@@ -1,0 +1,33 @@
+CREATE OR ALTER PROC [printing_gold].[sp_atnaujinti_dim_saskaitos]
+as
+begin
+set NOCOUNT ON
+
+
+BEGIN TRANSACTION;
+DELETE from printing_gold.DIM_saskaitos;
+INSERT INTO printing_gold.DIM_saskaitos(
+    Saskaita,
+    SaskaitosPavadinimas,
+    SaskaitosTipas,
+    PNA_Kategorija,
+    PNA_Hierarchija_1,
+    PNA_Hierarchija_2,
+    PNA_Hierarchija_3,
+    PNA_EilesNr
+)
+
+
+SELECT 		s.[SaskaitosNr] as Saskaita,
+			s.[SaskaitosPavadinimas],
+			s.[SaskaitosTipas],
+			pna.PNA_Kategorija,
+			pna.[Hierarchija_1] as PNA_Hierarchija_1,
+			pna.[Hierarchija_2] as PNA_Hierarchija_2,
+			pna.[Hierarchija_3] as PNA_Hierarchija_3,
+			pna.[EilesNr] as PNA_EilesNr
+FROM [printing_silver].[saskaitu_planas] s
+LEFT JOIN printing_silver.pna_saskaitu_priskyrimas pna on pna.Saskaita=s.SaskaitosNr
+
+commit TRANSACTION;
+end;

@@ -1,0 +1,33 @@
+CREATE OR ALTER PROC [printing_gold].[sp_atnaujinti_dim_kalendorius]
+as
+begin
+set NOCOUNT ON
+
+
+BEGIN TRANSACTION;
+DELETE from printing_gold.DIM_kalendorius;
+INSERT INTO printing_gold.DIM_kalendorius(
+    Data,
+    Metai,
+    Menuo,
+    MenesioPavadinimas,
+    MetaiMenuo,
+    MenesioPradzia,
+    Ketvirtis,
+    UzdarytasFaktoMenuo
+)
+
+
+SELECT
+TRY_CAST(Data AS DATE) as Data,
+TRY_cast(Metai as INT) as Metai,
+TRY_CAST(Menuo as INT) as Menuo,
+MenesioPavadinimas,
+TRY_CAST(MetaiMenuo as DATE) as MetaiMenuo,
+TRY_CAST(MenesioPradzia as DATE) as MenesioPradzia,
+TRY_CAST(Ketvirtis as INT) as Ketvirtis,
+TRY_CAST(UzdarytasFaktoMenuo as INT) as UzdarytasFaktoMenuo
+FROM printing_house.bronze_printing_house.dim_kalendorius
+
+commit TRANSACTION;
+end;

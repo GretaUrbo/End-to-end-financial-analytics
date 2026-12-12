@@ -1,0 +1,79 @@
+-----	MARŽOS DINAMIKA   ----
+
+KeyInsights MaržosDinamika = SWITCH(
+     TRUE(),
+     [Grynojo pelno marža, %]>[Grynojo pelno marža (BIUDZETAS), %]&&[Grynojo pelno marža, %]>[Grynojo pelno marža SamePeriodLastYear, %],
+     UNICHAR(9432)&" Grynasis pelningumas viršija tiek planuotą, tiek praėjusių metų lygį."& UNICHAR(10),
+     [Grynojo pelno marža, %]>[Grynojo pelno marža (BIUDZETAS), %]&&[Grynojo pelno marža, %]<[Grynojo pelno marža SamePeriodLastYear, %],
+     UNICHAR(9432)&" Pelningumo tikslas pasiektas, tačiau marža mažėja, palyginti su praėjusiais metais."& UNICHAR(10),
+     [Grynojo pelno marža, %]<[Grynojo pelno marža (BIUDZETAS), %]&&[Grynojo pelno marža, %]>[Grynojo pelno marža SamePeriodLastYear, %],
+     UNICHAR(9432)&" Pelningumas gerėja, tačiau dar nesiekia planuoto lygio."& UNICHAR(10),
+     UNICHAR(9432)&" Grynasis pelningumas prastėja ir nesiekia planuoto lygio."& UNICHAR(10))
+
+-----	Pajamų ir pelno biudžeto vykdymas  -----
+
+KeyInsights PajamuIrPelnoBiudzetoVykdymas = SWITCH(
+     TRUE(),
+     [Pajamos]>[Pajamos BIUDZETAS]&&[Grynasis pelnas]>[Grynasis pelnas BIUDZETAS],
+     UNICHAR(9432)&" Pasiekti tiek pajamų, tiek grynojo pelno biudžeto tikslai."& UNICHAR(10),
+     [Pajamos]>[Pajamos BIUDZETAS]&&[Grynasis pelnas]<[Grynasis pelnas BIUDZETAS],
+     UNICHAR(9432)&" Nepaisant įvykdyto pajamų biudžeto, grynojo pelno tikslas nepasiektas. Rekomenduojama įvertinti sąnaudų struktūrą."& UNICHAR(10),
+     [Pajamos]<[Pajamos BIUDZETAS]&&[Grynasis pelnas]>[Grynasis pelnas BIUDZETAS],
+     UNICHAR(9432)&" Nepaisant mažesnių nei planuota pajamų, grynojo pelno tikslas pasiektas."& UNICHAR(10),
+     UNICHAR(9432)&" Tiek pajamos, tiek grynasis pelnas atsilieka nuo planuotų rezultatų."& UNICHAR(10))
+
+-----	Pajamų ir pelno dinamika -----
+
+KeyInsights PajamuIrPelnoDinamika = SWITCH(
+    TRUE(),
+    [Pajamos]>[Pajamos SamePeriodLastYear]&&[Grynasis pelnas]>[Grynasis pelnas SamePeriodLastYear],
+    UNICHAR(9432)&" Pajamų augimą lydi grynojo pelno augimas."& UNICHAR(10),
+    [Pajamos]>[Pajamos SamePeriodLastYear]&&[Grynasis pelnas]<[Grynasis pelnas SamePeriodLastYear],
+    UNICHAR(9432)&" Nepaisant pajamų augimo, grynasis pelnas mažėja, o tai signalizuoja pelningumo problemas."& UNICHAR(10),
+    [Pajamos]<[Pajamos SamePeriodLastYear]&&[Grynasis pelnas]>[Grynasis pelnas SamePeriodLastYear],
+    UNICHAR(9432)&" Nepaisant mažėjančių pajamų, grynasis pelnas auga, o tai rodo gerėjantį pelningumą."& UNICHAR(10),
+    UNICHAR(9432)&" Fiksuojamas tiek pajamų, tiek grynojo pelno mažėjimas."& UNICHAR(10))
+
+
+-----	Pajamų prognozės   -----
+
+KeyInsights PajamuPrognozes = 
+var metodikuKiekis = 3
+var pagalBiudzetaPasiekta = if([Pajamos (prognoze pagal biudzeta)]>[VisuMetuBiudzetas],1,0)
+var pagalPraejusiusMetus = if([Pajamos (prognoze pagal praejusius metus)]>[VisuMetuBiudzetas],1,0)
+var pagalPraejusiuMenesiuVidurki = if([Pajamos (prognoze pagal praejusiu menesiu vidurki)]>[VisuMetuBiudzetas],1,0)
+var pasiekta = pagalBiudzetaPasiekta+pagalPraejusiuMenesiuVidurki+pagalPraejusiusMetus
+
+return SWITCH(
+    true(),
+    pasiekta=0,
+    UNICHAR(9432)&" Visos trys prognozavimo metodikos signalizuoja metinio pajamų biudžeto neįvykdymo riziką."& UNICHAR(10),
+    pasiekta=1,
+    UNICHAR(9432)&" Tik viena iš trijų prognozavimo metodikų rodo, kad metinis pajamų biudžetas bus pasiektas."& UNICHAR(10),
+    pasiekta=2,
+    UNICHAR(9432)&" Dauguma prognozavimo metodikų rodo palankią metinio pajamų biudžeto įvykdymo perspektyvą."& UNICHAR(10),
+    pasiekta=3,
+    UNICHAR(9432)&" Visos trys prognozavimo metodikos rodo, kad metinis pajamų biudžetas bus pasiektas."& UNICHAR(10)
+)
+
+
+----- Sanaudu nuokrypiai, DK skaiciavimas -----
+
+
+KeyInsights SanauduNuokrypiai DK skaiciavimas = UNICHAR(9432)&" Vertinant DK detalume "&[Viršijimai. Kiek DK viršijamas biudžetas]&" DK sąskaitų biudžetas yra viršijamas. Viršijimas nefiksuojamas "&[Viršijimai. Kiek DK neviršijamas biudžetas]& " DK sąskaitose."& UNICHAR(10) 
+
+
+----- Top 3 sąnaudų nuokrypiai. Dalis bendruose sąnaudų nuokrypiuose -----
+
+
+KeyInsights SanauduNuokrypiai Top3 dalis = UNICHAR(9432)&" Top 3 kategorijų viršijimas sudaro "&FORMAT([Top3 viršijimų sumos dalis visuose virsijimuose],"0.00%"&" visų viršijimų."
+)& UNICHAR(10)
+
+----- Sanaudu nuokrypiai, bendras viršijimas -----
+
+KeyInsigths Sanaudu nuokrypiai (bendras virsijimas) = 
+
+SWITCH(TRUE(),
+[Nuokrypis Sanaudos (faktas vs biudzetas), %]<=0, UNICHAR(9432)&" Bendras sąnaudų biudžetas neviršytas. Atskirų kategorijų viršijimus kompensuoja sutaupymai kitose srityse."& UNICHAR(10), [Nuokrypis Sanaudos (faktas vs biudzetas), %]<0.05, UNICHAR(9432)&" Sąnaudos neviršija nustatytų reikšmingumo ribų (5%).", UNICHAR(9432)&" Bendras sąnaudų biudžetas viršytas"& UNICHAR(10))
+
+

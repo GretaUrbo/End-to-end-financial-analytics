@@ -1,0 +1,30 @@
+CREATE OR ALTER PROC [printing_gold].[sp_atnaujinti_fact_biudzetas]
+as
+begin
+set NOCOUNT ON
+
+
+BEGIN TRANSACTION;
+DELETE from printing_gold.FACT_biudzetas;
+INSERT INTO printing_gold.FACT_biudzetas(
+    Data,
+    PadalinioKodas,
+    Saskaita,
+    PlanuotaSuma,
+    Valiuta,
+    BiudzetoVersija
+
+)
+
+SELECT 
+Laikotarpis as Data,
+Padalinys as PadalinioKodas,
+Saskaita,
+PlanuotaSuma,
+Valiuta,
+BiudzetoVersija
+FROM printing_silver.biudzetas
+
+commit TRANSACTION;
+end;
+

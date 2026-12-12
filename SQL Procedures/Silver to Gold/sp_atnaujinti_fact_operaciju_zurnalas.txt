@@ -1,0 +1,43 @@
+CREATE OR ALTER PROC [printing_gold].[sp_atnaujinti_fact_operaciju_zurnalas]
+as
+begin
+set NOCOUNT ON
+
+
+BEGIN TRANSACTION;
+DELETE from printing_gold.FACT_operaciju_zurnalas;
+INSERT INTO printing_gold.FACT_operaciju_zurnalas(
+    IrasoNr,
+    RegistravimoData,
+    DokNr,
+    OperacijosRusis,
+    PadalinioKodas,
+    Saskaita,
+    D_Suma,
+    K_Suma,
+    Suma,
+    ValiutosKodas,
+    Pastaba,
+    SaltinioSistema,
+    EksportoPartija
+
+)
+
+SELECT
+IrasoNr,
+RegistravimoData,
+DokNr,
+OperacijosRusis,
+Padalinys as PadalinioKodas,
+Saskaita,
+D_Suma,
+K_Suma,
+K_Suma-D_Suma as Suma,
+ValiutosKodas,
+Pastaba,
+SaltinioSistema,
+EksportoPartija
+FROM printing_silver.dk_zurnalas
+
+commit TRANSACTION;
+end;

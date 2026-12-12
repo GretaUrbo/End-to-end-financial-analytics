@@ -1,0 +1,92 @@
+CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_dk_zurnala] as 
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Validacijos
+    IF EXISTS(
+        SELECT 1
+        FROM printing_silver.view_dk_zurnalas
+        WHERE IrasoNr is NULL or TRIM(IrasoNr)=''
+    )
+    BEGIN
+        THROW 50006,
+        'Iraso Nr neturi ID',
+        1
+    END;
+
+    IF EXISTS(
+        SELECT 1
+        FROM printing_silver.view_dk_zurnalas dk
+        LEFT JOIN printing_silver.padaliniai p ON p.PadalinioKodas = upper(trim(dk.Padalinys))
+        where p.PadalinioKodas IS NULL
+    )
+    BEGIN
+        THROW 50007,
+        'Priskirta neegzistuojančiam padaliniui arba trūksta padalinio',
+        1
+    END;
+
+    IF EXISTS(
+        SELECT 1
+        FROM printing_silver.view_dk_zurnalas dk
+        LEFT JOIN printing_silver.saskaitu_planas s ON s.SaskaitosNr = trim(cast(dk.Saskaita as VARCHAR(20)))
+        where s.SaskaitosNr IS NULL
+    )
+    BEGIN
+        THROW 50007,
+        'Nepriskirtas arba priskirtas neegizstuojantis DK numeris',
+        1
+    END;
+
+    IF EXISTS(
+        SELECT 1
+        FROM printing_silver.view_dk_zurnalas
+        where TRY_CAST(D_Suma as DECIMAL(18,2)) is NULL or TRY_CAST(K_Suma as DECIMAL(18,2)) is NULL
+    )
+    BEGIN
+        THROW 50008,
+        'D_Suma arba K_Suma neįvesta arba įvesta ne skaitinė reikšmė',
+        1
+    END;
+
+
+    -- pradėti transakciją
+
+    BEGIN TRANSACTION;
+
+    -- Ištrinti seną lentelę
+    DELETE FROM printing_silver.dk_zurnalas;
+    -- stulpeliai
+    INSERT INTO printing_silver.dk_zurnalas(
+        IrasoNr,
+        RegistravimoData,
+        DokNr,
+        OperacijosRusis,
+        Padalinys,
+        Saskaita,
+        D_Suma,
+        K_Suma,
+        ValiutosKodas,
+        Pastaba,
+        SaltinioSistema,
+        EksportoPartija
+    )
+
+    -- Selectinama iš view_dk_zurnalas ir transformuojama
+    SELECT 
+        UPPER(TRIM(IrasoNr)) as IrasoNr,
+        CAST(RegistravimoData as DATE) as RegistravimoData,
+        UPPER(TRIM(DokNr)) as DokNr,
+        TRIM(OperacijosRusis) as OperacijosRusis,
+        UPPER(TRIM(Padalinys)) as Padalinys,
+        Cast(Saskaita as VARCHAR(10)) as Saskaita,
+        Cast(D_Suma as DECIMAL(18,2)) as D_Suma,
+        cast(K_Suma as DECIMAL(18,2)) as K_Suma,
+        UPPER(TRIM(ValiutosKodas)) as ValiutosKodas,
+        CAST(Pastaba as VARCHAR(100)) as Pastaba,
+        UPPER(TRIM(SaltinioSistema)) as SaltinioSistema,
+        UPPER(TRIM(EksportoPartija)) as EksportoPartija
+    FROM printing_silver.view_dk_zurnalas;
+
+COMMIT TRANSACTION;
+END;

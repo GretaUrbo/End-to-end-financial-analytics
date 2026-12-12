@@ -1,0 +1,52 @@
+-------------- Pajamos metų pabaigai prognozuojamos pagal jau uždarytų mėnesių faktinį rezultatą, o neuždarytiems mėnesiams daroma prielaida, jog bus pasiektas biudžete numatytas mėnesio rezultatas -----------------
+
+
+Pajamos (prognoze pagal biudzeta) = 
+
+var metai = year(max(DIM_kalendorius[Data]))
+VAR biudzetasNeuzdarytaisMenesiais =
+    CALCULATE(
+        [Pajamos BIUDZETAS],
+        ALL(DIM_kalendorius),
+        DIM_kalendorius[Metai]=metai,
+        DIM_kalendorius[UzdarytasFaktoMenuo] = 0
+    )
+var uzdarytuMenPajamos = CALCULATE([Pajamos], ALL(DIM_kalendorius), DIM_kalendorius[Metai]=metai, DIM_kalendorius[UzdarytasFaktoMenuo]=1)
+return uzdarytuMenPajamos+biudzetasNeuzdarytaisMenesiais
+
+
+-------------- Pajamos metų pabaigai prognozuojamos pagal jau uždarytų mėnesių faktinį rezultatą, o neuždarytiems mėnesiams imamas tų metų uždarytų mėnesių vidurkis ----------------
+
+
+Pajamos (prognoze pagal praejusiu menesiu vidurki) = 
+var uzdarytuMenPajamos = CALCULATE([Pajamos], DIM_kalendorius[UzdarytasFaktoMenuo]=1)
+var uzdarytuMenKiekis = CALCULATE(COUNTROWS(VALUES('DIM_kalendorius'[MenesioPavadinimas])), DIM_kalendorius[UzdarytasFaktoMenuo]=1)
+var neuzdarytuMenKiekis = 12-uzdarytuMenKiekis
+var uzdarytuMenVidurkis = DIVIDE([Pajamos], uzdarytuMenKiekis)
+return uzdarytuMenPajamos+neuzdarytuMenKiekis*uzdarytuMenVidurkis
+
+
+-------------- Pajamos metų pabaigai prognozuojamos pagal jau uždarytų mėnesių faktinį rezultatą, o neuždarytiems mėnesiams vertinamas uždarytų mėnesių augimas/kritimas lyginant su atitinkamu praėjusių metų laikotarpiu ir daroma prielaida, jog analogiškas augimas išliks iki metų pabaigos. ---------------------
+
+
+Pajamos (prognoze pagal praejusius metus) = 
+var metai = year(max(DIM_kalendorius[Data]))
+var uzdarytuMenPajamos = CALCULATE([Pajamos], ALL(DIM_kalendorius), DIM_kalendorius[Metai]=metai, DIM_kalendorius[UzdarytasFaktoMenuo]=1)
+
+var minNeuzdarytasMenuo = CALCULATE(min(DIM_kalendorius[Menuo]), all(DIM_kalendorius), DIM_kalendorius[Metai]=metai,DIM_kalendorius[UzdarytasFaktoMenuo]=0)
+VAR uzdarytuMenPajamosPriesMetus =
+    CALCULATE (
+        [Pajamos SamePeriodLastYear],
+        'DIM_kalendorius'[Menuo]<minNeuzdarytasMenuo
+    )
+
+VAR neuzdarytuMenPajamosPriesMetus =
+    CALCULATE (
+        [Pajamos SamePeriodLastYear],
+        ALL(DIM_kalendorius),
+        DIM_kalendorius[Metai]=metai,
+        'DIM_kalendorius'[Menuo]>=minNeuzdarytasMenuo
+    )
+
+var augimas = DIVIDE(uzdarytuMenPajamos, uzdarytuMenPajamosPriesMetus)
+return augimas*neuzdarytuMenPajamosPriesMetus+uzdarytuMenPajamos

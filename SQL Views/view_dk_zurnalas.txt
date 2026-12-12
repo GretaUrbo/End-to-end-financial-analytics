@@ -1,0 +1,9 @@
+
+CREATE OR ALTER VIEW [printing_silver].[view_dk_zurnalas] as
+with t as (
+SELECT * FROM printing_house.bronze_printing_house.dk_zurnalas_2024
+UNION ALL
+SELECT * FROM printing_house.bronze_printing_house.dk_zurnalas_2025
+UNION ALL
+SELECT * FROM printing_house.bronze_printing_house.dk_zurnalas_2026)
+SELECT * FROM t
