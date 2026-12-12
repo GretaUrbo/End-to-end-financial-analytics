@@ -67,3 +67,34 @@ ir konfigūracinius duomenis.
 | PNA ataskaitos eilutės | Pelno (nuostolių) ataskaitos struktūros apibrėžimas |
 | PNA sąskaitų priskyrimas | Didžiosios knygos sąskaitų susiejimas su PNA ataskaitos eilutėmis |
 
+
+## Duomenų inžinerija ir kokybės užtikrinimas
+
+Duomenų apdorojimo procesas realizuotas taikant Medallion architektūrą, kurią sudaro trys duomenų sluoksniai: Bronze, Silver ir Gold. Kiekvienas sluoksnis atlieka skirtingą funkciją duomenų paruošimo analitikai procese.
+
+### Bronze sluoksnis
+
+Bronze sluoksnis realizuotas naudojant „Fabric Lakehouse“. Pirminiai CSV formato duomenys įkeliami į Lakehouse
+ir konvertuojami į Delta formato lenteles. Šio sluoksnio paskirtis – išsaugoti pirminius duomenis, neatliekant jų verslo logika pagrįstų transformacijų, ir užtikrinti jų prieinamumą tolesniems apdorojimo etapams.
+
+### Silver sluoksnis
+
+Silver sluoksnis realizuotas „Fabric Data Warehouse“ aplinkoje, atskiroje Silver schemoje. Naudojant SQL saugomas procedūras, duomenys nuskaitomi iš Bronze sluoksnio, valomi, transformuojami ir validuojami.
+
+Pagrindiniai šiame sluoksnyje atliekami veiksmai:
+
+- Duomenų tipų ir formatų standartizavimas.
+- Trūkstamų reikšmių apdorojimas.
+- Duomenų atitikties verslo taisyklėms tikrinimas.
+- Duomenų referencinio vientisumo tikrinimas.
+- Transformuotų duomenų įrašymas į Silver schemos lenteles.
+
+#### Duomenų kokybės užtikrinimas ir klaidų registravimas
+
+Duomenų apdorojimo procese integruotos validavimo taisyklės, leidžiančios identifikuoti duomenų neatitikimus. Pavyzdžiui, validuojant didžiosios knygos operacijų žurnalą, tikrinama, ar operacijai priskirtas padalinys egzistuoja įmonės padalinių sąraše ir ar nurodyta didžiosios knygos sąskaita egzistuoja sąskaitų plane.
+Validavimo metu nustatytos klaidos registruojamos atskiroje Silver schemos klaidų registravimo lentelėje. Toks sprendimas užtikrina nustatytų neatitikimų atsekamumą ir sudaro sąlygas atlikti korekcinius veiksmus.
+
+### Gold sluoksnis
+
+Gold sluoksnis skirtas duomenų paruošimui verslo analitikai. Naudojant SQL saugomas procedūras, Silver sluoksnio duomenys transformuojami į faktų ir dimensijų lenteles, atsižvelgiant į įmonės verslo procesus ir finansinės analitikos poreikius.
+Suformuota duomenų struktūra sudaro pagrindą žvaigždinės schemos (angl. Star Schema) semantiniam modeliui, naudojamam finansinių rodiklių skaičiavimui ir  duomenų analizei.
