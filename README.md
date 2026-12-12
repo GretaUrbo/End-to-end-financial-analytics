@@ -25,4 +25,4 @@ Sprendimas realizuotas naudojant „Microsoft Fabric“, taikant trijų sluoksni
 Žemiau pateikta schema atvaizduoja bendrą sprendimo struktūrą –
 nuo pirminių duomenų šaltinių iki finansinės analitikos ataskaitos.
 
-![Sprendimo architektūra]()
+![Sprendimo architektūra](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Diagrama_.jpg?raw=true)
