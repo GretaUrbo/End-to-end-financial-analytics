@@ -89,6 +89,10 @@ Pagrindiniai šiame sluoksnyje atliekami veiksmai:
 - Duomenų referencinio vientisumo tikrinimas.
 - Transformuotų duomenų įrašymas į Silver schemos lenteles.
 
+[SQL procedūros](https://github.com/GretaUrbo/End-to-end-financial-analytics/tree/main/SQL%20Procedures/Bronze%20To%20Silver)
+
+![Silver sluoksnio schema](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Schemas.png)
+
 #### Duomenų kokybės užtikrinimas ir klaidų registravimas
 
 Duomenų apdorojimo procese integruotos validavimo taisyklės, leidžiančios identifikuoti duomenų neatitikimus. Pavyzdžiui, validuojant didžiosios knygos operacijų žurnalą, tikrinama, ar operacijai priskirtas padalinys egzistuoja įmonės padalinių sąraše ir ar nurodyta didžiosios knygos sąskaita egzistuoja sąskaitų plane.
@@ -99,13 +103,15 @@ Validavimo metu nustatytos klaidos registruojamos atskiroje Silver schemos klaid
 Gold sluoksnis skirtas duomenų paruošimui verslo analitikai. Naudojant SQL saugomas procedūras, Silver sluoksnio duomenys transformuojami į faktų ir dimensijų lenteles, atsižvelgiant į įmonės verslo procesus ir finansinės analitikos poreikius.
 Suformuota duomenų struktūra sudaro pagrindą žvaigždinės schemos (angl. Star Schema) semantiniam modeliui, naudojamam finansinių rodiklių skaičiavimui ir  duomenų analizei.
 
+[SQL Procedūros](https://github.com/GretaUrbo/End-to-end-financial-analytics/tree/main/SQL%20Procedures/Silver%20to%20Gold)
+
 ## Procesų orkestravimas ir automatizavimas
 
 Duomenų apdorojimo procesų orkestravimui ir automatizavimui naudojamas „Microsoft Fabric Data Pipeline“.
 Pipeline apjungia atskiras SQL saugomas procedūras į vientisą duomenų apdorojimo procesą, užtikrinant jų vykdymą nustatyta seka ir atsižvelgiant į duomenų apdorojimo etapų tarpusavio priklausomybes.
 
 Žemiau pateikiama duomenų apdorojimo orkerstravimo schema
------ PAVEIKSLIUKASSSS ------
+![Pipeline](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Pipeline.png)
 
 
 ## Semantinis modelis
@@ -117,17 +123,15 @@ Semantiniame modelyje naudojant DAX sukurtos pagrindinių finansinių rodiklių 
 
 Semantinis modelis sukurtas kaip savarankiškas, pakartotinai panaudojamas analitinis komponentas, neapsiribojantis vienos ataskaitos poreikiais. Centralizuota verslo rodiklių skaičiavimo logika užtikrina nuoseklų jų interpretavimą bei galimybes analitikos plėtrai be darbų dubliavimo.
 
------- PAVEIKSLIUKAS ------
+![Semantinis modelis](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Semantinis%20modelis.png)
 
 ## Finansinės analitikos ataskaita
 
------ PAVEIKSLIUKAS --------
-
 ### Finansų apžvalga
------ PAVEIKSLIUKAS --------
+![Finansų apžvalga](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PBI_Executive_Overview.png)
 ### Pelno (nuostolių) ataskaitos analizė
------ PAVEIKSLIUKAS --------
+![PNA](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PNA%20analize.png)
 ### Sąnaudų analizė
------ PAVEIKSLIUKAS --------
+![Sąnaudos](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Sanaudos.png)
 ### Kainodaros simuliatorius
------ PAVEIKSLIUKAS --------
+![Kainodaros simuliatorius](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Kainodaros%20simuliatorius.png)
