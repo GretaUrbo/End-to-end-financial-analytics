@@ -61,7 +61,7 @@ ir konfigūracinius duomenis.
 | Duomenų rinkinys | Paskirtis |
 |---|---|
 | Didžiosios knygos žurnalai (2024–2026 m.) | Faktinių finansinių operacijų duomenys |
-| Biudžeto eilutės (2026 m.) | Planuojami finansiniai rezultatai ir biudžeto nuokrypių analizė |
+| Biudžeto eilutės (2026 m.) | Planuojami finansiniai rezultatai |
 | Padaliniai | Įmonės organizacinė struktūra |
 | Sąskaitų planas | Didžiosios knygos sąskaitų klasifikavimas |
 | PNA ataskaitos eilutės | Pelno (nuostolių) ataskaitos struktūros apibrėžimas |
