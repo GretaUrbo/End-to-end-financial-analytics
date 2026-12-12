@@ -98,6 +98,9 @@ Pagrindiniai šiame sluoksnyje atliekami veiksmai:
 Duomenų apdorojimo procese integruotos validavimo taisyklės, leidžiančios identifikuoti duomenų neatitikimus. Pavyzdžiui, validuojant didžiosios knygos operacijų žurnalą, tikrinama, ar operacijai priskirtas padalinys egzistuoja įmonės padalinių sąraše ir ar nurodyta didžiosios knygos sąskaita egzistuoja sąskaitų plane.
 Validavimo metu nustatytos klaidos registruojamos atskiroje Silver schemos klaidų registravimo lentelėje. Toks sprendimas užtikrina nustatytų neatitikimų atsekamumą ir sudaro sąlygas atlikti korekcinius veiksmus.
 
+
+---------------- BŪTINAI PAVEIKSLIUKAS SU KLAIDŲ LENTELE, KAŽKIEK PASIMULIUOTI!!!!!!!!!!!!! ------------------------------------------------
+
 ### Gold sluoksnis
 
 Gold sluoksnis skirtas duomenų paruošimui verslo analitikai. Naudojant SQL saugomas procedūras, Silver sluoksnio duomenys transformuojami į faktų ir dimensijų lenteles, atsižvelgiant į įmonės verslo procesus ir finansinės analitikos poreikius.
