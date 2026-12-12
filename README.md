@@ -128,10 +128,36 @@ Semantinis modelis sukurtas kaip savarankiškas, pakartotinai panaudojamas anali
 
 ![Semantinis modelis](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/Semantinis%20modelis.png)
 
+
 ## Finansinės analitikos ataskaita
+Naudojant sukurtą semantinį modelį, „Power BI“ aplinkoje realizuota finansinės analitikos ataskaita, skirta įmonės finansinių rezultatų stebėsenai, analizei ir valdymo sprendimų priėmimui.
+Ataskaitą sudaro keturi analitiniai puslapiai, orientuoti į skirtingus verslo informacijos poreikius.
 
 ### Finansų apžvalga
 ![Finansų apžvalga](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PBI_Executive_Overview.png)
+
+Puslapis skirtas greitai įmonės finansinės būklės ir veiklos rezultatų apžvalgai, leidžiančiai vadovams identifikuoti pagrindines finansines tendencijas, rizikas bei problemines sritis.
+
+**Pagrindiniai funkcionalumai:**
+
+- **Pagrindinių finansinių rodiklių (KPI) stebėsena.**
+ Pajamų, bendrojo pelno, grynojo pelno ir grynojo pelningumo analizė, vertinant nuokrypius nuo biudžeto bei pokyčius, lyginant su atitinkamu praėjusių metų laikotarpiu.
+
+- **Metinių pajamų prognozavimas.**
+Metinių pajamų prognozės skaičiavimas taikant tris skirtingas prognozavimo metodikas ir prognozuojamų rezultatų palyginimas su metiniu biudžeto tikslu.
+[Daugiau apie prognozavimo metodikas ir tam naudojamus DAX](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/DAX/Met%C5%B3%20pabaigos%20prognoz%C4%97s.txt)
+
+- **Didžiausių sąnaudų nuokrypių identifikavimas.**
+Sąnaudų kategorijų, pasižyminčių didžiausiais nepalankiais nuokrypiais nuo biudžeto, išskyrimas.
+
+- **Pajamų ir sąnaudų dinamikos analizė.**
+  Finansinių rezultatų kitimo stebėsena mėnesių pjūviu.
+
+- **Automatinis finansinių įžvalgų generavimas.**
+  Naudojant DAX realizuotą verslo taisyklių logiką, dinamiškai generuojamos tekstinės įžvalgos, vertinančios finansinių rodiklių tarpusavio sąsajas, biudžeto vykdymą, sąnaudų viršijimų koncentraciją, pelningumo tendencijas bei prognozuojamų rezultatų rizikas.
+
+[Dinaminių įžvalgų generavimo DAX](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/DAX/Dynamic%20insights_finans%C5%B3%20ap%C5%BEvalga.txt)
+  
 ### Pelno (nuostolių) ataskaitos analizė
 ![PNA](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PNA%20analize.png)
 ### Sąnaudų analizė
