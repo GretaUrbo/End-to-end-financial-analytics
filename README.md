@@ -98,8 +98,11 @@ Pagrindiniai šiame sluoksnyje atliekami veiksmai:
 Duomenų apdorojimo procese integruotos validavimo taisyklės, leidžiančios identifikuoti duomenų neatitikimus. Pavyzdžiui, validuojant didžiosios knygos operacijų žurnalą, tikrinama, ar operacijai priskirtas padalinys egzistuoja įmonės padalinių sąraše ir ar nurodyta didžiosios knygos sąskaita egzistuoja sąskaitų plane.
 Validavimo metu nustatytos klaidos registruojamos atskiroje Silver schemos klaidų registravimo lentelėje. Toks sprendimas užtikrina nustatytų neatitikimų atsekamumą ir sudaro sąlygas atlikti korekcinius veiksmus.
 
+Žemiau pateiktas užregistruotų klaidų ekrano vaizdas:
 
----------------- BŪTINAI PAVEIKSLIUKAS SU KLAIDŲ LENTELE, KAŽKIEK PASIMULIUOTI!!!!!!!!!!!!! ------------------------------------------------
+![Klaidų lentele](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/KlaiduLentele.png)
+
+
 
 ### Gold sluoksnis
 
