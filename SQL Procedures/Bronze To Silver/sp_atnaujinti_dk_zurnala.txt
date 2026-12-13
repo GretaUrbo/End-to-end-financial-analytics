@@ -1,53 +1,217 @@
-CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_dk_zurnala] as 
+-- Klaidų įrašymas
+
+BEGIN TRANSACTION;
+
+DELETE FROM printing_silver.__dq_errors
+WHERE Lentele = 'dk_zurnalas';
+
+INSERT INTO printing_silver.__dq_errors(
+    Lentele,
+    KlaidosKodas,
+    Aprasymas,
+    Stulpelis,
+    KlaidingaReiksme,
+    PasikartojimuSkaicius,
+    PatikrosLaikas
+)
+
+-- Trūkstamas įrašo ID
+
+SELECT
+    'dk_zurnalas',
+    50006,
+    'Iraso Nr neturi ID',
+    'IrasoNr',
+    TRIM(IrasoNr),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE IrasoNr IS NULL OR TRIM(IrasoNr) = ''
+GROUP BY TRIM(IrasoNr)
+
+UNION ALL
+
+-- Neegzistuojantis arba nenurodytas padalinys
+
+SELECT
+    'dk_zurnalas',
+    50007,
+    'Priskirta neegzistuojanciam padaliniui arba truksta padalinio',
+    'Padalinys',
+    UPPER(TRIM(dk.Padalinys)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas dk
+LEFT JOIN printing_silver.padaliniai p
+    ON p.PadalinioKodas = UPPER(TRIM(dk.Padalinys))
+WHERE p.PadalinioKodas IS NULL
+GROUP BY UPPER(TRIM(dk.Padalinys))
+
+UNION ALL
+
+-- Neegzistuojanti arba nenurodyta DK sąskaita
+
+SELECT
+    'dk_zurnalas',
+    50008,
+    'Nepriskirtas arba priskirtas neegzistuojantis DK numeris',
+    'Saskaita',
+    TRIM(CAST(dk.Saskaita AS VARCHAR(20))),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas dk
+LEFT JOIN printing_silver.saskaitu_planas s
+    ON s.SaskaitosNr = TRIM(CAST(dk.Saskaita AS VARCHAR(20)))
+WHERE s.SaskaitosNr IS NULL
+GROUP BY TRIM(CAST(dk.Saskaita AS VARCHAR(20)))
+
+UNION ALL
+
+-- Neteisinga arba nenurodyta debeto suma
+
+SELECT
+    'dk_zurnalas',
+    50009,
+    'D_Suma neivesta arba ivesta ne skaitine reiksme',
+    'D_Suma',
+    CAST(D_Suma AS VARCHAR(100)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE TRY_CAST(D_Suma AS DECIMAL(18,2)) IS NULL
+GROUP BY CAST(D_Suma AS VARCHAR(100))
+
+UNION ALL
+
+-- Neteisinga arba nenurodyta kredito suma
+
+SELECT
+    'dk_zurnalas',
+    50010,
+    'K_Suma neivesta arba ivesta ne skaitine reiksme',
+    'K_Suma',
+    CAST(K_Suma AS VARCHAR(100)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE TRY_CAST(K_Suma AS DECIMAL(18,2)) IS NULL
+GROUP BY CAST(K_Suma AS VARCHAR(100));
+
+-- Klaidų įrašymas
+
+BEGIN TRANSACTION;
+
+DELETE FROM printing_silver.__dq_errors
+WHERE Lentele = 'dk_zurnalas';
+
+INSERT INTO printing_silver.__dq_errors(
+    Lentele,
+    KlaidosKodas,
+    Aprasymas,
+    Stulpelis,
+    KlaidingaReiksme,
+    PasikartojimuSkaicius,
+    PatikrosLaikas
+)
+
+-- Trūkstamas įrašo ID
+
+SELECT
+    'dk_zurnalas',
+    50006,
+    'Iraso Nr neturi ID',
+    'IrasoNr',
+    TRIM(IrasoNr),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE IrasoNr IS NULL OR TRIM(IrasoNr) = ''
+GROUP BY TRIM(IrasoNr)
+
+UNION ALL
+
+-- Neegzistuojantis arba nenurodytas padalinys
+
+SELECT
+    'dk_zurnalas',
+    50007,
+    'Priskirta neegzistuojanciam padaliniui arba truksta padalinio',
+    'Padalinys',
+    UPPER(TRIM(dk.Padalinys)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas dk
+LEFT JOIN printing_silver.padaliniai p
+    ON p.PadalinioKodas = UPPER(TRIM(dk.Padalinys))
+WHERE p.PadalinioKodas IS NULL
+GROUP BY UPPER(TRIM(dk.Padalinys))
+
+UNION ALL
+
+-- Neegzistuojanti arba nenurodyta DK sąskaita
+
+SELECT
+    'dk_zurnalas',
+    50008,
+    'Nepriskirtas arba priskirtas neegzistuojantis DK numeris',
+    'Saskaita',
+    TRIM(CAST(dk.Saskaita AS VARCHAR(20))),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas dk
+LEFT JOIN printing_silver.saskaitu_planas s
+    ON s.SaskaitosNr = TRIM(CAST(dk.Saskaita AS VARCHAR(20)))
+WHERE s.SaskaitosNr IS NULL
+GROUP BY TRIM(CAST(dk.Saskaita AS VARCHAR(20)))
+
+UNION ALL
+
+-- Neteisinga arba nenurodyta debeto suma
+
+SELECT
+    'dk_zurnalas',
+    50009,
+    'D_Suma neivesta arba ivesta ne skaitine reiksme',
+    'D_Suma',
+    CAST(D_Suma AS VARCHAR(100)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE TRY_CAST(D_Suma AS DECIMAL(18,2)) IS NULL
+GROUP BY CAST(D_Suma AS VARCHAR(100))
+
+UNION ALL
+
+-- Neteisinga arba nenurodyta kredito suma
+
+SELECT
+    'dk_zurnalas',
+    50010,
+    'K_Suma neivesta arba ivesta ne skaitine reiksme',
+    'K_Suma',
+    CAST(K_Suma AS VARCHAR(100)),
+    COUNT(*),
+    DATEADD(HOUR, 2, SYSUTCDATETIME())
+FROM printing_silver.view_dk_zurnalas
+WHERE TRY_CAST(K_Suma AS DECIMAL(18,2)) IS NULL
+GROUP BY CAST(K_Suma AS VARCHAR(100));
+
+COMMIT TRANSACTION;
+
+
+--  Throw Error
+
+IF EXISTS (
+    SELECT 1
+    FROM printing_silver.__dq_errors
+    WHERE Lentele = 'dk_zurnalas'
+)
 BEGIN
-    SET NOCOUNT ON;
+    THROW 50000,
+        'DK zurnalo duomenu validacija nesekminga. Klaidos uzregistruotos __dq_errors lenteleje.',
+        1;
+END;
 
-    -- Validacijos
-    IF EXISTS(
-        SELECT 1
-        FROM printing_silver.view_dk_zurnalas
-        WHERE IrasoNr is NULL or TRIM(IrasoNr)=''
-    )
-    BEGIN
-        THROW 50006,
-        'Iraso Nr neturi ID',
-        1
-    END;
-
-    IF EXISTS(
-        SELECT 1
-        FROM printing_silver.view_dk_zurnalas dk
-        LEFT JOIN printing_silver.padaliniai p ON p.PadalinioKodas = upper(trim(dk.Padalinys))
-        where p.PadalinioKodas IS NULL
-    )
-    BEGIN
-        THROW 50007,
-        'Priskirta neegzistuojančiam padaliniui arba trūksta padalinio',
-        1
-    END;
-
-    IF EXISTS(
-        SELECT 1
-        FROM printing_silver.view_dk_zurnalas dk
-        LEFT JOIN printing_silver.saskaitu_planas s ON s.SaskaitosNr = trim(cast(dk.Saskaita as VARCHAR(20)))
-        where s.SaskaitosNr IS NULL
-    )
-    BEGIN
-        THROW 50007,
-        'Nepriskirtas arba priskirtas neegizstuojantis DK numeris',
-        1
-    END;
-
-    IF EXISTS(
-        SELECT 1
-        FROM printing_silver.view_dk_zurnalas
-        where TRY_CAST(D_Suma as DECIMAL(18,2)) is NULL or TRY_CAST(K_Suma as DECIMAL(18,2)) is NULL
-    )
-    BEGIN
-        THROW 50008,
-        'D_Suma arba K_Suma neįvesta arba įvesta ne skaitinė reikšmė',
-        1
-    END;
 
 
     -- pradėti transakciją
@@ -89,4 +253,3 @@ BEGIN
     FROM printing_silver.view_dk_zurnalas;
 
 COMMIT TRANSACTION;
-END;

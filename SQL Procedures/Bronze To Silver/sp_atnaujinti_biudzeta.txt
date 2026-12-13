@@ -1,101 +1,156 @@
+
+
 CREATE OR ALTER PROC [printing_silver].[sp_atnaujinti_biudzeta]
-as 
+AS
 BEGIN
-set NOCOUNT ON -- išjungiamas countinimo rodymas
--- Toliau Validacijų blokas
-IF EXISTS(
-	SELECT 1
-	FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
-	where TRY_CONVERT(
-    DATE,
-    Laikotarpis + '-01',
-    23
-) NOT BETWEEN '2026-01-01' and '2026-12-31'
-)
-	BEGIN
-		THROW 50001,
-		'Ne to laikotarpio biudzeto eilutes',
-		1;
 
-	END;
+    SET NOCOUNT ON;
 
-IF EXISTS (
-	SELECT 1
-	FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026 b_bronze
-	LEFT JOIN printing_silver.padaliniai p_silver on p_silver.PadalinioKodas=upper(trim(b_bronze.Padalinys))
-	where p_silver.PadalinioKodas IS NULL
-)
-BEGIN
-	THROW 50002,
-	'Biudzete neegzistuojantis padalinys',
-	1;
+    -- Klaidų įrašymas
+
+    BEGIN TRANSACTION;
+
+    DELETE FROM printing_silver.__dq_errors
+    WHERE Lentele = 'biudzetas';
+
+    INSERT INTO printing_silver.__dq_errors(
+        Lentele,
+        KlaidosKodas,
+        Aprasymas,
+        Stulpelis,
+        KlaidingaReiksme,
+        PasikartojimuSkaicius,
+        PatikrosLaikas
+    )
+
+    --  Neteisingas biudžeto laikotarpis
+
+    SELECT
+        'biudzetas',
+        50001,
+        'Neteisingo laikotarpio biudzeto eilutes',
+        'Laikotarpis',
+        CAST(Laikotarpis AS VARCHAR(30)),
+        COUNT(*),
+        DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
+    WHERE TRY_CONVERT(DATE, Laikotarpis) IS NULL
+       OR TRY_CONVERT(DATE, Laikotarpis)
+          NOT BETWEEN '2026-01-01' AND '2026-12-31'
+    GROUP BY CAST(Laikotarpis AS VARCHAR(30))
+
+    UNION ALL
+
+    -- Neegzistuojantis padalinys
+
+    SELECT
+        'biudzetas',
+        50002,
+        'Biudzete neegzistuojantis padalinys',
+        'Padalinys',
+        UPPER(TRIM(b.Padalinys)),
+        COUNT(*),
+        DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026 b
+    LEFT JOIN printing_silver.padaliniai p
+        ON p.PadalinioKodas = UPPER(TRIM(b.Padalinys))
+    WHERE p.PadalinioKodas IS NULL
+    GROUP BY UPPER(TRIM(b.Padalinys))
+
+    UNION ALL
+
+    -- Neegzistuojanti DK sąskaita
+
+    SELECT
+        'biudzetas',
+        50003,
+        'Biudzete neegzistuojanti DK saskaita',
+        'Saskaita',
+        TRIM(CAST(b.Saskaita AS VARCHAR(10))),
+        COUNT(*),
+        DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026 b
+    LEFT JOIN printing_silver.saskaitu_planas s
+        ON s.SaskaitosNr = TRIM(CAST(b.Saskaita AS VARCHAR(10)))
+    WHERE s.SaskaitosNr IS NULL
+    GROUP BY TRIM(CAST(b.Saskaita AS VARCHAR(10)))
+
+    UNION ALL
+
+    -- Neteisinga arba nenurodyta valiuta
+
+    SELECT
+        'biudzetas',
+        50004,
+        'Nurodyta valiuta ne EUR arba nenurodyta valiuta',
+        'Valiuta',
+        UPPER(TRIM(Valiuta)),
+        COUNT(*),
+        DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
+    WHERE UPPER(TRIM(Valiuta)) <> 'EUR'
+       OR Valiuta IS NULL
+    GROUP BY UPPER(TRIM(Valiuta))
+
+    UNION ALL
+
+    -- Neteisinga arba nenurodyta biudžeto suma
+
+    SELECT
+        'biudzetas',
+        50005,
+        'Biudzete nenurodyta suma arba nurodyta ne skaitine reiksme',
+        'PlanuotaSuma',
+        CAST(PlanuotaSuma AS VARCHAR(100)),
+        COUNT(*),
+        DATEADD(HOUR, 2, SYSUTCDATETIME())
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
+    WHERE PlanuotaSuma IS NULL
+       OR TRY_CONVERT(DECIMAL(18,2), PlanuotaSuma) IS NULL
+    GROUP BY CAST(PlanuotaSuma AS VARCHAR(100));
+
+    COMMIT TRANSACTION;
+
+
+    -- Validavimo rezultatų patikrinimas
+
+    IF EXISTS (
+        SELECT 1
+        FROM printing_silver.__dq_errors
+        WHERE Lentele = 'biudzetas'
+    )
+    BEGIN
+        THROW 50000,
+            'Biudzeto duomenu validacija nesekminga. Klaidos uzregistruotos __dq_errors lenteleje.',
+            1;
+    END;
+
+
+    -- Jei validacija sėkminga,
+    -- atnaujinama Silver biudžeto lentelė
+
+    BEGIN TRANSACTION;
+
+    DELETE FROM printing_silver.biudzetas;
+
+    INSERT INTO printing_silver.biudzetas(
+        Laikotarpis,
+        Padalinys,
+        Saskaita,
+        PlanuotaSuma,
+        Valiuta,
+        BiudzetoVersija
+    )
+
+    SELECT
+        TRY_CONVERT(DATE, Laikotarpis) AS Laikotarpis,
+        UPPER(TRIM(Padalinys)) AS Padalinys,
+        TRIM(CAST(Saskaita AS VARCHAR(10))) AS Saskaita,
+        CAST(PlanuotaSuma AS DECIMAL(18,2)) AS PlanuotaSuma,
+        UPPER(TRIM(Valiuta)) AS Valiuta,
+        TRIM(BiudzetoVersija) AS BiudzetoVersija
+    FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026;
+
+    COMMIT TRANSACTION;
+
 END;
-
-IF EXISTS(
-	SELECT 1
-	FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026 b
-	LEFT JOIN printing_silver.saskaitu_planas s on s.SaskaitosNr = trim(cast(b.Saskaita as VARCHAR(10)))
-	where s.SaskaitosNr IS NULL
-)
-BEGIN
-	THROW 50003,
-	'Biudzete neegzistuojancios DK eilutes',
-	1;
-END;
-
-IF EXISTS(
-	SELECT 1
-	FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
-	where upper(trim(Valiuta)) <> 'EUR'
-)
-BEGIN
-	THROW 50004,
-	'Nurodyta valiuta ne EUR',
-	1;
-END;
-
-IF EXISTS(
-	SELECT 1
-	FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
-	where PlanuotaSuma IS NULL OR TRY_convert(DECIMAL(18,2), PlanuotaSuma) is null
-)
-BEGIN
-	THROW 50005,
-	'Biudzete nenurodyta suma arba nurodyta ne skaitinė reikšmė',
-	1;
-END;
-
--- Po validacijų vykdomas įrašymas į silver lentą. 
-begin TRANSACTION;
-
--- ištrinama sena silver layerio lentelė biudzetas
-DELETE FROM printing_silver.biudzetas;
-
--- iš naujo deklaruojami stulpeliai
-INSERT INTO printing_silver.biudzetas(
-	Laikotarpis,
-	Padalinys,
-	Saskaita,
-	PlanuotaSuma,
-	Valiuta,
-	BiudzetoVersija
-)
-
--- selectinama iš bronze layer'io
-
-Select 
-TRY_CONVERT(
-    DATE,
-    Laikotarpis + '-01',
-    23
-) as Laikotarpis,
-upper(trim([Padalinys])) as Padalinys,
-cast([Saskaita] as VARCHAR(10)) as Saskaita,
-cast([PlanuotaSuma] as DECIMAL(18,2)) as PlanuotaSuma,
-upper(trim([Valiuta])) as Valiuta,
-Trim([BiudzetoVersija]) as BiudzetoVersija
-FROM printing_house.bronze_printing_house.biudzeto_eilutes_2026
-
-commit TRANSACTION;
-
-end;
