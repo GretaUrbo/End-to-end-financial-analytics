@@ -2,7 +2,7 @@
 
 ## Projekto apžvalga
 
-Projektas modeliuoja gamybinės įmonės – spaustuvės – finansinę veiklą ir jos rezultatus. Analizuojami duomenys apima maždaug 2,5 metų laikotarpį.
+Projektas modeliuoja gamybinės įmonės – spaustuvės – finansinę veiklą ir jos rezultatus. Analizuojami duomenys (duomenys sintetiniai) apima maždaug 2,5 metų laikotarpį.
 
 **Projekto tikslas** – sukurti kompleksinį, automatizuotą finansinės analitikos sprendimą, apimantį visą duomenų kelią nuo pirminių duomenų šaltinių iki verslo analitikos ir sprendimų priėmimo.
 
@@ -135,6 +135,7 @@ Semantinis modelis sukurtas kaip savarankiškas, pakartotinai panaudojamas anali
 ## Finansinės analitikos ataskaita
 Naudojant sukurtą semantinį modelį, „Power BI“ aplinkoje realizuota finansinės analitikos ataskaita, skirta įmonės finansinių rezultatų stebėsenai, analizei ir valdymo sprendimų priėmimui.
 Ataskaitą sudaro keturi analitiniai puslapiai, orientuoti į skirtingus verslo informacijos poreikius.
+Visą PowerBI failą galite rasti [ČIA](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/Spaustuve_finansine_analize.pbix)
 
 ### Finansų apžvalga
 ![Finansų apžvalga](https://github.com/GretaUrbo/End-to-end-financial-analytics/blob/main/ScreenShots/PBI_Executive_Overview.png)
